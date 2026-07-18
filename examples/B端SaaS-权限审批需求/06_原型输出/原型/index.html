@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>权限申请 - 云舟协同</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body data-page="request">
+  <header class="topbar">
+    <a class="brand" href="index.html">云舟权限审批</a>
+    <nav class="nav">
+      <a class="active" href="index.html">申请入口</a>
+      <a href="pages/approval-list.html">审批列表</a>
+      <a href="pages/approval-detail.html">审批详情</a>
+      <a href="pages/rule-config.html">规则配置</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Permission request</p>
+        <h1>权限申请</h1>
+      </div>
+      <a class="ghost-btn" href="pages/approval-list.html">查看审批单</a>
+    </section>
+
+    <section class="layout two-col">
+      <form class="panel form-grid" id="requestForm">
+        <div class="panel-title">
+          <h2>提交申请</h2>
+          <span class="badge info">规则自动匹配</span>
+        </div>
+
+        <label>
+          申请人
+          <input name="applicant" value="林若安" required>
+        </label>
+
+        <label>
+          所属部门
+          <input name="department" value="增长运营部" required>
+        </label>
+
+        <label>
+          权限类型
+          <select name="permission" required>
+            <option value="">请选择</option>
+            <option value="project">项目空间管理员</option>
+            <option value="report" selected>报表导出</option>
+            <option value="contract">合同台账</option>
+            <option value="budget">预算看板</option>
+          </select>
+        </label>
+
+        <label>
+          资源范围
+          <input name="resource" value="华东区 Q3 增长复盘报表" required>
+        </label>
+
+        <label>
+          有效期
+          <select name="duration" required>
+            <option value="7">7 天</option>
+            <option value="30" selected>30 天</option>
+            <option value="90">90 天</option>
+            <option value="permanent">长期</option>
+          </select>
+        </label>
+
+        <label>
+          紧急程度
+          <select name="urgency">
+            <option>普通</option>
+            <option selected>本日内需要</option>
+            <option>阻塞项目</option>
+          </select>
+        </label>
+
+        <label class="span-2">
+          申请理由
+          <textarea name="reason" rows="5" required>需要导出华东区 Q3 增长复盘报表，用于周五经营分析会的数据核对和留档。</textarea>
+        </label>
+
+        <div class="form-actions span-2">
+          <button class="primary-btn" type="submit">提交申请</button>
+          <button class="ghost-btn" type="reset">清空</button>
+          <button class="danger-btn" type="button" data-demo-fail>模拟失败</button>
+        </div>
+      </form>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <h2>命中规则</h2>
+          <span class="badge warn">高敏</span>
+        </div>
+        <dl class="summary-list">
+          <div><dt>审批人</dt><dd>财务负责人 张遥</dd></div>
+          <div><dt>有效期上限</dt><dd>30 天</dd></div>
+          <div><dt>二级审批</dt><dd>需要安全管理员复核</dd></div>
+          <div><dt>预计完成</dt><dd>4 小时内</dd></div>
+        </dl>
+        <div class="hint-box">
+          高敏权限需要完整理由和明确有效期。长期有效会被系统阻止提交。
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast-region" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

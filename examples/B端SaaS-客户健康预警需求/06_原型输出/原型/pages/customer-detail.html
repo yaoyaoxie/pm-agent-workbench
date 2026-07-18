@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客户详情</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">客户健康</div>
+    <a class="nav" href="../index.html">总览</a>
+    <a class="nav" href="customer-list.html">客户列表</a>
+    <a class="nav" href="rule-config.html">规则配置</a>
+  </aside>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>北辰制造</h1>
+        <p>企业版客户，续费剩余 62 天，负责人：林可。</p>
+      </div>
+      <button class="button primary" data-open-modal="followModal">新增跟进</button>
+    </header>
+
+    <section class="metrics">
+      <div class="metric danger"><span>健康分</span><strong>48</strong></div>
+      <div class="metric"><span>活跃成员变化</span><strong>-32%</strong></div>
+      <div class="metric warn"><span>近 30 天工单</span><strong>14</strong></div>
+      <div class="metric"><span>跟进状态</span><strong>未跟进</strong></div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <div class="panel-head"><h2>风险因子</h2></div>
+        <ul class="factor-list">
+          <li><span class="dot red"></span><strong>活跃度下降</strong><em>-18 分</em></li>
+          <li><span class="dot red"></span><strong>续费临近</strong><em>-12 分</em></li>
+          <li><span class="dot yellow"></span><strong>工单增加</strong><em>-9 分</em></li>
+          <li><span class="dot yellow"></span><strong>关键联系人 45 天未登录</strong><em>-6 分</em></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>跟进建议</h2></div>
+        <p class="copy">建议优先确认客户项目阶段是否结束，并约客户管理员复盘席位下降原因。若为组织调整，需要补充新联系人。</p>
+        <button class="button" data-toast="已标记为误判反馈，进入下次规则复盘">反馈误判</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>跟进记录</h2></div>
+      <table>
+        <thead><tr><th>时间</th><th>记录人</th><th>动作</th><th>下一步</th></tr></thead>
+        <tbody id="followRows">
+          <tr><td>2026-07-15</td><td>林可</td><td>周会识别为风险客户</td><td>待联系管理员</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal" id="followModal" hidden>
+    <div class="modal-card">
+      <h2>新增跟进记录</h2>
+      <label>沟通动作
+        <select id="followAction"><option>电话沟通</option><option>发送使用报告</option><option>约复盘会议</option></select>
+      </label>
+      <label>记录
+        <textarea id="followNote">已联系客户管理员，确认近期项目切换导致活跃下降。</textarea>
+      </label>
+      <label>下一步
+        <input id="nextStep" value="下周二前补充新项目成员导入计划">
+      </label>
+      <div class="actions">
+        <button class="button" data-close-modal>取消</button>
+        <button class="button primary" id="saveFollow">保存跟进</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
+

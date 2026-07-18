@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客户健康列表</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">客户健康</div>
+    <a class="nav" href="../index.html">总览</a>
+    <a class="nav active" href="customer-list.html">客户列表</a>
+    <a class="nav" href="rule-config.html">规则配置</a>
+  </aside>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>客户健康列表</h1>
+        <p>按风险等级、负责人、续费周期和跟进状态定位客户。</p>
+      </div>
+      <button class="button primary" data-open-modal="batchModal">批量分配</button>
+    </header>
+
+    <section class="filters">
+      <label>风险等级
+        <select id="riskFilter">
+          <option value="all">全部</option>
+          <option value="high">高风险</option>
+          <option value="watch">关注</option>
+          <option value="healthy">健康</option>
+          <option value="none">无结果测试</option>
+        </select>
+      </label>
+      <label>负责人
+        <select>
+          <option>全部 CSM</option>
+          <option>林可</option>
+          <option>周弈</option>
+        </select>
+      </label>
+      <label>续费周期
+        <select>
+          <option>全部</option>
+          <option>90 天内</option>
+          <option>180 天内</option>
+        </select>
+      </label>
+      <button class="button" id="applyFilter">应用筛选</button>
+    </section>
+
+    <section class="panel">
+      <table id="customerTable">
+        <thead>
+          <tr><th>客户</th><th>健康分</th><th>等级</th><th>续费剩余</th><th>主要风险</th><th>跟进状态</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          <tr data-risk="high"><td>北辰制造</td><td><span class="score red">48</span></td><td>高风险</td><td>62 天</td><td>活跃下降</td><td><span class="tag danger">未跟进</span></td><td><a class="button small" href="customer-detail.html">详情</a></td></tr>
+          <tr data-risk="high"><td>星河零售</td><td><span class="score red">55</span></td><td>高风险</td><td>81 天</td><td>工单激增</td><td><span class="tag warn">跟进中</span></td><td><a class="button small" href="customer-detail.html">详情</a></td></tr>
+          <tr data-risk="watch"><td>云启科技</td><td><span class="score yellow">73</span></td><td>关注</td><td>140 天</td><td>席位下降</td><td><span class="tag">已联系</span></td><td><a class="button small" href="customer-detail.html">详情</a></td></tr>
+          <tr data-risk="healthy"><td>启明医药</td><td><span class="score green">88</span></td><td>健康</td><td>210 天</td><td>无明显风险</td><td><span class="tag good">稳定</span></td><td><a class="button small" href="customer-detail.html">详情</a></td></tr>
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty" hidden>
+        <strong>暂无匹配客户</strong>
+        <span>请调整风险等级、负责人或续费周期筛选条件。</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="batchModal" hidden>
+    <div class="modal-card">
+      <h2>批量分配 CSM</h2>
+      <label>负责人
+        <select><option>林可</option><option>周弈</option></select>
+      </label>
+      <div class="actions">
+        <button class="button" data-close-modal>取消</button>
+        <button class="button primary" data-toast="已分配 3 个高风险客户">确认分配</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
+

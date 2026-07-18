@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规则配置</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">客户健康</div>
+    <a class="nav" href="../index.html">总览</a>
+    <a class="nav" href="customer-list.html">客户列表</a>
+    <a class="nav active" href="rule-config.html">规则配置</a>
+  </aside>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>健康分规则配置</h1>
+        <p>仅运营分析和主管可编辑，CSM 只读。</p>
+      </div>
+      <button class="button primary" id="saveRules">保存规则</button>
+    </header>
+
+    <section class="alert">
+      当前规则为演示口径，保存后将影响后续健康分刷新结果。
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <div class="panel-head"><h2>风险阈值</h2></div>
+        <label>高风险低于
+          <input type="number" value="60">
+        </label>
+        <label>关注低于
+          <input type="number" value="80">
+        </label>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>保存失败测试</h2></div>
+        <p class="copy">用于验证异常反馈。</p>
+        <button class="button danger-button" data-toast="保存失败：当前账号无规则编辑权限">模拟失败</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>评分因子</h2></div>
+      <table>
+        <thead><tr><th>因子</th><th>权重</th><th>状态</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>活跃成员变化</td><td><input type="number" value="30"></td><td><label class="switch"><input type="checkbox" checked><span></span></label></td><td>近 30 天活跃成员变化</td></tr>
+          <tr><td>席位使用率</td><td><input type="number" value="20"></td><td><label class="switch"><input type="checkbox" checked><span></span></label></td><td>已用席位 / 购买席位</td></tr>
+          <tr><td>工单负向</td><td><input type="number" value="20"></td><td><label class="switch"><input type="checkbox" checked><span></span></label></td><td>故障、投诉、未解决工单</td></tr>
+          <tr><td>续费临近</td><td><input type="number" value="20"></td><td><label class="switch"><input type="checkbox" checked><span></span></label></td><td>续费剩余天数</td></tr>
+          <tr class="disabled"><td>关键联系人变化</td><td><input type="number" value="10" disabled></td><td><label class="switch"><input type="checkbox"><span></span></label></td><td>数据源未接入，暂不可用</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规则配置 - 云舟协同</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="rule-config">
+  <header class="topbar">
+    <a class="brand" href="../index.html">云舟权限审批</a>
+    <nav class="nav">
+      <a href="../index.html">申请入口</a>
+      <a href="approval-list.html">审批列表</a>
+      <a href="approval-detail.html">审批详情</a>
+      <a class="active" href="rule-config.html">规则配置</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Rule governance</p>
+        <h1>审批规则配置</h1>
+      </div>
+      <button class="primary-btn" type="button" id="addRule">新增规则</button>
+    </section>
+
+    <section class="layout two-col">
+      <form class="panel form-grid" id="ruleForm">
+        <div class="panel-title span-2">
+          <h2>规则表单</h2>
+          <span class="badge info" id="ruleMode">新增</span>
+        </div>
+
+        <label>
+          权限类型
+          <select name="permissionType" required>
+            <option value="">请选择</option>
+            <option selected>预算看板</option>
+            <option>报表导出</option>
+            <option>合同台账</option>
+            <option>项目空间管理员</option>
+          </select>
+        </label>
+
+        <label>
+          风险等级
+          <select name="riskLevel" required>
+            <option>高</option>
+            <option selected>中</option>
+            <option>低</option>
+          </select>
+        </label>
+
+        <label>
+          一级审批人
+          <input name="approver" value="预算负责人 何岚" required>
+        </label>
+
+        <label>
+          备用审批人
+          <input name="backupApprover" value="财务 BP 陈澈">
+        </label>
+
+        <label>
+          有效期上限
+          <select name="maxDuration" required>
+            <option value="7">7 天</option>
+            <option value="30" selected>30 天</option>
+            <option value="90">90 天</option>
+          </select>
+        </label>
+
+        <label>
+          二级审批
+          <select name="secondApproval">
+            <option value="no" selected>不需要</option>
+            <option value="yes">需要安全管理员</option>
+          </select>
+        </label>
+
+        <label class="span-2 checkbox-row">
+          <input type="checkbox" name="enabled" checked>
+          启用规则
+        </label>
+
+        <div class="form-actions span-2">
+          <button class="primary-btn" type="submit">保存规则</button>
+          <button class="ghost-btn" type="button" id="loadConflict">载入冲突示例</button>
+          <button class="danger-btn" type="button" id="disableRule">停用当前规则</button>
+        </div>
+      </form>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <h2>已启用规则</h2>
+          <span class="badge info">3 条</span>
+        </div>
+        <div class="rule-list" id="ruleList">
+          <button class="rule-card" type="button" data-rule="报表导出">
+            <strong>报表导出</strong>
+            <span>高风险 / 张遥 / 30 天</span>
+          </button>
+          <button class="rule-card" type="button" data-rule="合同台账">
+            <strong>合同台账</strong>
+            <span>高风险 / 法务负责人 陆知 / 30 天</span>
+          </button>
+          <button class="rule-card" type="button" data-rule="项目空间管理员">
+            <strong>项目空间管理员</strong>
+            <span>中风险 / 项目负责人 / 90 天</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast-region" aria-live="polite"></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

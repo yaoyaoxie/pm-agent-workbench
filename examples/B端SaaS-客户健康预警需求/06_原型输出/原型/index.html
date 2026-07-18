@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客户健康预警工作台</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">客户健康</div>
+    <a class="nav active" href="index.html">总览</a>
+    <a class="nav" href="pages/customer-list.html">客户列表</a>
+    <a class="nav" href="pages/rule-config.html">规则配置</a>
+  </aside>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <h1>客户健康预警工作台</h1>
+        <p>面向 CSM 的风险发现与跟进闭环。</p>
+      </div>
+      <button class="button primary" data-toast="已刷新健康分，3 个客户状态发生变化">刷新健康分</button>
+    </header>
+
+    <section class="alert error">
+      <strong>数据同步异常</strong>
+      工单系统最近一次同步失败，工单风险因子可能延迟 2 小时。
+    </section>
+
+    <section class="metrics">
+      <div class="metric danger"><span>高风险客户</span><strong>18</strong></div>
+      <div class="metric warn"><span>关注客户</span><strong>42</strong></div>
+      <div class="metric good"><span>健康客户</span><strong>186</strong></div>
+      <div class="metric"><span>未跟进高风险</span><strong>7</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>待处理高风险客户</h2>
+        <a class="text-link" href="pages/customer-list.html">查看全部</a>
+      </div>
+      <table>
+        <thead>
+          <tr><th>客户</th><th>健康分</th><th>主要风险</th><th>负责人</th><th>跟进状态</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>北辰制造</td><td><span class="score red">48</span></td><td>活跃下降、续费临近</td><td>林可</td><td><span class="tag danger">未跟进</span></td>
+            <td><a class="button small" href="pages/customer-detail.html">查看</a></td>
+          </tr>
+          <tr>
+            <td>星河零售</td><td><span class="score red">55</span></td><td>工单激增</td><td>周弈</td><td><span class="tag warn">跟进中</span></td>
+            <td><a class="button small" href="pages/customer-detail.html">查看</a></td>
+          </tr>
+          <tr>
+            <td>远航物流</td><td><span class="score red">52</span></td><td>关键联系人变化</td><td>林可</td><td><span class="tag danger">未跟进</span></td>
+            <td><a class="button small" href="pages/customer-detail.html">查看</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>本周风险变化</h2></div>
+      <div class="timeline">
+        <div><strong>+6</strong><span>新增高风险客户</span></div>
+        <div><strong>+11</strong><span>客户进入关注</span></div>
+        <div><strong>-4</strong><span>风险已缓解</span></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
+

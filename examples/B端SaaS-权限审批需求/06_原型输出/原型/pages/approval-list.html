@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>审批列表 - 云舟协同</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="approval-list">
+  <header class="topbar">
+    <a class="brand" href="../index.html">云舟权限审批</a>
+    <nav class="nav">
+      <a href="../index.html">申请入口</a>
+      <a class="active" href="approval-list.html">审批列表</a>
+      <a href="approval-detail.html">审批详情</a>
+      <a href="rule-config.html">规则配置</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Approval queue</p>
+        <h1>审批列表</h1>
+      </div>
+      <a class="primary-btn" href="../index.html">新建申请</a>
+    </section>
+
+    <section class="panel filters">
+      <label>
+        状态
+        <select id="statusFilter">
+          <option value="all">全部</option>
+          <option value="待审批">待审批</option>
+          <option value="二级审批中">二级审批中</option>
+          <option value="授权异常">授权异常</option>
+          <option value="已完成">已完成</option>
+        </select>
+      </label>
+      <label>
+        权限
+        <select id="permissionFilter">
+          <option value="all">全部</option>
+          <option value="报表导出">报表导出</option>
+          <option value="合同台账">合同台账</option>
+          <option value="预算看板">预算看板</option>
+          <option value="项目空间管理员">项目空间管理员</option>
+        </select>
+      </label>
+      <label>
+        风险
+        <select id="riskFilter">
+          <option value="all">全部</option>
+          <option value="高">高</option>
+          <option value="中">中</option>
+          <option value="低">低</option>
+        </select>
+      </label>
+      <label class="search-field">
+        搜索
+        <input id="keywordFilter" placeholder="申请人、编号或资源">
+      </label>
+      <button class="ghost-btn" type="button" id="clearFilters">清空筛选</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>待处理队列</h2>
+        <span class="badge info" id="resultCount">0 条</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>申请人</th>
+              <th>权限</th>
+              <th>资源</th>
+              <th>风险</th>
+              <th>状态</th>
+              <th>提交时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="approvalRows"></tbody>
+        </table>
+      </div>
+      <div class="empty-state hidden" id="emptyState">
+        <strong>没有匹配的审批单</strong>
+        <p>调整筛选条件或清空搜索后再试。</p>
+        <button class="ghost-btn" type="button" id="emptyClear">清空筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-region" aria-live="polite"></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

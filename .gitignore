@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+*.tmp
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+.cache/
+.playwright/
+playwright-report/
+test-results/
+prototype-smoke-screenshot.png
+runs/

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>审批详情 - 云舟协同</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-page="approval-detail">
+  <header class="topbar">
+    <a class="brand" href="../index.html">云舟权限审批</a>
+    <nav class="nav">
+      <a href="../index.html">申请入口</a>
+      <a href="approval-list.html">审批列表</a>
+      <a class="active" href="approval-detail.html">审批详情</a>
+      <a href="rule-config.html">规则配置</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">REQ-20260718-024</p>
+        <h1>报表导出权限审批</h1>
+      </div>
+      <span class="status-pill status-pending" id="detailStatus">待审批</span>
+    </section>
+
+    <section class="layout two-col">
+      <article class="panel">
+        <div class="panel-title">
+          <h2>申请信息</h2>
+          <span class="badge warn">高风险</span>
+        </div>
+        <dl class="summary-list">
+          <div><dt>申请人</dt><dd>林若安 / 增长运营部</dd></div>
+          <div><dt>权限类型</dt><dd>报表导出</dd></div>
+          <div><dt>资源范围</dt><dd>华东区 Q3 增长复盘报表</dd></div>
+          <div><dt>有效期</dt><dd>30 天，到期自动回收</dd></div>
+          <div><dt>申请理由</dt><dd>需要导出华东区 Q3 增长复盘报表，用于周五经营分析会的数据核对和留档。</dd></div>
+        </dl>
+        <div class="button-row">
+          <button class="primary-btn" type="button" data-open-modal="approve">通过</button>
+          <button class="danger-btn" type="button" data-open-modal="reject">拒绝</button>
+          <button class="ghost-btn" type="button" id="retryGrant">重试授权</button>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <h2>规则命中</h2>
+          <span class="badge info">自动匹配</span>
+        </div>
+        <dl class="summary-list">
+          <div><dt>规则</dt><dd>报表导出 - 财务负责人审批</dd></div>
+          <div><dt>一级审批</dt><dd>张遥</dd></div>
+          <div><dt>二级审批</dt><dd>安全管理员 宋宁</dd></div>
+          <div><dt>有效期上限</dt><dd>30 天</dd></div>
+        </dl>
+        <div class="alert error">
+          授权接口最近一次同步失败，审批通过后如仍失败需重试或转人工。
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>处理记录</h2>
+      </div>
+      <ol class="timeline" id="timeline">
+        <li><strong>申请提交</strong><span>林若安，2026-07-18 09:12</span><p>提交报表导出权限申请。</p></li>
+        <li><strong>规则匹配</strong><span>系统，2026-07-18 09:12</span><p>命中高风险报表导出规则。</p></li>
+        <li><strong>待一级审批</strong><span>系统，2026-07-18 09:13</span><p>已分派给财务负责人张遥。</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <dialog class="modal" id="decisionModal">
+    <form method="dialog" class="modal-card" id="decisionForm">
+      <div class="panel-title">
+        <h2 id="modalTitle">处理审批</h2>
+        <button class="icon-btn" value="cancel" aria-label="关闭">×</button>
+      </div>
+      <label>
+        处理意见
+        <textarea id="decisionNote" rows="4" placeholder="填写通过依据或拒绝原因"></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="primary-btn" value="confirm" id="confirmDecision">确认</button>
+        <button class="ghost-btn" value="cancel">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" aria-live="polite"></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

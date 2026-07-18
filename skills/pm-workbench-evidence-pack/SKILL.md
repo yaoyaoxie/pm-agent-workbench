@@ -39,7 +39,7 @@ Use this skill when a requirement, problem definition, scope decision, PRD, or r
 - Evidence is not padded with irrelevant material.
 - The pack makes uncertainty easier to see.
 - Quantitative and qualitative evidence are not conflated.
-- The output avoids invented citations, private paths, and unsupported market claims.
+- The output uses verifiable sources, clear confidence levels, and supported claims.
 
 # failure_modes
 - Cherry-picking evidence to justify a preferred solution.

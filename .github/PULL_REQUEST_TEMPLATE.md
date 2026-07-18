@@ -11,18 +11,12 @@
 - [ ] Example
 - [ ] Prototype
 - [ ] Documentation
-- [ ] Script / check
+- [ ] Script
 
-## Public Boundary
+## Contribution Hygiene
 
-- [ ] No private paths.
-- [ ] No secrets.
+- [ ] No secrets, credentials, or personal information.
 - [ ] No real customer data.
 - [ ] No copied external prose without license confirmation.
 
-## Verification
-
-```bash
-bash scripts/check-public-ready.sh
-```
-
+## Notes

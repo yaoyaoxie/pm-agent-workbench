@@ -27,6 +27,4 @@ assignees: ""
 ## Checks
 
 - [ ] The skill name uses `pm-workbench-*`.
-- [ ] The proposal does not depend on private local tools.
 - [ ] The example data is fictional or public.
-

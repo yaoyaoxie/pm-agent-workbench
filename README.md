@@ -110,10 +110,7 @@ bash scripts/create-workspace.sh 客户健康预警V2
 ```bash
 git clone https://github.com/<your-name>/pm-agent-workbench.git
 cd pm-agent-workbench
-bash scripts/check-public-ready.sh
 ```
-
-发布自检脚本会检查公开文件、skill 结构、私有路径泄漏和示例原型 smoke test。运行脚本需要 Bash 和 Python 3；Windows 用户可以在 Git Bash 或 WSL 中运行。仅阅读文档和打开原型不需要运行脚本。
 
 然后按这个顺序开始：
 
@@ -147,20 +144,18 @@ PRD / Product Spec
 |---|---|
 | `README.md` | 项目入口、Quick Start 和定位 |
 | `PROJECT_MAP.md` | 仓库结构地图 |
-| `OPEN_SOURCE_NOTES.md` | 公开边界说明 |
 | `LICENSE` | MIT License |
 | `CONTRIBUTING.md` | 贡献说明 |
 | `CHANGELOG.md` | 版本变更记录 |
-| `RELEASE_CHECKLIST.md` | 发布前检查清单 |
 | `workspace/` | 运行自己需求的工作空间 |
 | `agents/` | 10 个产品交付 Agent 角色定义 |
 | `skills/` | 12 个公开 `pm-workbench-*` skill |
 | `templates/` | 需求、PRD、原型、评审、验收、复盘模板 |
 | `examples/` | 完整虚构案例 |
 | `docs/` | 产品定位、架构、路线图、FAQ |
-| `sources/` | 来源吸收和公开边界 |
-| `scripts/` | 发布前自检脚本 |
-| `.github/` | GitHub Actions、issue templates、PR template |
+| `sources/` | 方法来源和参考说明 |
+| `scripts/` | 工作区辅助脚本 |
+| `.github/` | issue templates、PR template |
 
 ## 关键文档
 
@@ -170,26 +165,18 @@ PRD / Product Spec
 | `docs/BEFORE_AFTER.md` | 对比不用/使用工作台的效率差异 |
 | `examples/SCENARIO_CATALOG.md` | 更多 PM 场景选题 |
 | `skills/README.md` | Skill 调用顺序、子目录说明和最小样例 |
-| `scripts/README.md` | 自检和工作区创建脚本 |
+| `scripts/README.md` | 工作区创建脚本 |
 
-## 自检脚本
+## 辅助脚本
 
 ```bash
-bash scripts/check-public-ready.sh
-python3 scripts/prototype-smoke-test.py
 bash scripts/create-workspace.sh 我的第一个需求
 ```
-
-`prototype-smoke-test.py` 不启动浏览器，不依赖 Playwright。它检查两个示例原型的入口页面、页面数量、本地 HTML / CSS / JS 引用、导航链接，以及列表、筛选、表单、详情/配置、弹窗、空状态、异常状态和成功反馈等关键原型信号。
 
 ## 开源协议
 
 本项目使用 MIT License。详见 `LICENSE`。
 
-## 边界
+## 适用范围
 
-- 不替 PM 做业务优先级决策。
-- 不替设计师做最终视觉稿。
-- 不替研发做技术方案。
-- 不承诺自动生成完美 PRD。
-- 不包含真实接口、登录、鉴权或生产级前端代码。
+这个工作台适合需求澄清、原型、PRD、评审、验收和复盘等产品交付工作。示例中的业务、客户和数据均为虚构材料。

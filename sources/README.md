@@ -1,16 +1,19 @@
 # Sources
 
-这里说明本项目吸收了哪些方法结构，以及哪些内容不会进入公开仓库。
+这里记录本项目参考的方法方向，方便贡献者理解工作台为什么这样组织。
 
-## 与 docs 的区别
+## 方法方向
 
-- `docs/` 面向使用者，解释怎么理解和使用工作台。
-- `sources/` 面向贡献者，解释来源边界、吸收原则和不可外放内容。
+| 方向 | 在项目中的体现 |
+|---|---|
+| Product Spec / PRD | `templates/PRD模板.md`, `skills/pm-workbench-prd-writing/` |
+| User Story | `templates/用户故事模板.md`, `skills/pm-workbench-user-story/` |
+| Acceptance Criteria | `templates/验收标准模板.md`, `skills/pm-workbench-acceptance-criteria/` |
+| Prototype Handoff | `templates/原型输出模板.md`, `templates/原型-PRD映射检查表.md` |
+| Review Checklist | `templates/评审Checklist.md`, `skills/pm-workbench-prd-review/` |
 
-## 原则
+## 参考原则
 
-- 只吸收结构和方法，不复制私有原文。
-- 不提交真实客户、真实公司、真实业务数据或隐私材料。
-- 不把外部资料说成本项目背书。
-- 不依赖本机私有路径、本地私有 skill 或内部工具。
-
+- 参考公开的产品管理、需求分析和软件交付方法。
+- 示例使用虚构业务和虚构数据。
+- 贡献新材料时，请优先提交可复用模板、虚构案例和清晰的工作流说明。

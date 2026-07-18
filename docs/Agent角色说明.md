@@ -11,15 +11,14 @@
 | Solution Agent | 生成方案对比和范围边界 |
 | Prototype Agent | 输出原型 |
 | PRD Agent | 输出 PRD |
-| Review Agent | 做评审前自检 |
+| Review Agent | 做评审前准备 |
 | Acceptance Agent | 生成验收标准 |
 | Retrospective Agent | 复盘 Bad Case 和改进规则 |
 
 每个 Agent 都必须遵守：
 
 ```text
-只辅助判断，不替 PM 拍板。
-只输出可检查产物，不隐藏假设。
-不把未经确认的信息写成事实。
+辅助 PM 做结构化判断。
+输出可检查产物，并显式标注假设。
+把未经确认的信息标记为待确认。
 ```
-

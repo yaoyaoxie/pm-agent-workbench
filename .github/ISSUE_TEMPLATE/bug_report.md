@@ -26,5 +26,4 @@ assignees: ""
 ## Checks
 
 - [ ] I confirmed this does not include real customer data.
-- [ ] I confirmed this does not include private paths or secrets.
-
+- [ ] I confirmed this does not include secrets, credentials, or personal information.

@@ -43,7 +43,7 @@ if find . -name '.DS_Store' -print -quit | grep -q .; then
 fi
 
 if command -v rg >/dev/null 2>&1; then
-  private_matches="$(rg -n --glob '!scripts/check-public-ready.sh' '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' . || true)"
+  private_matches="$(rg --hidden --no-ignore -n --glob '!.git/**' --glob '!scripts/check-public-ready.sh' '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' . || true)"
 else
   private_matches="$(grep -RInE '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' . --exclude='check-public-ready.sh' --exclude-dir='.git' || true)"
 fi

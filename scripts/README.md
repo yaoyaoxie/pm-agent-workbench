@@ -14,7 +14,7 @@ bash scripts/check-public-ready.sh
 
 - 根目录必要文件。
 - `.DS_Store` 是否存在。
-- 私有路径和私有 skill 名称。
+- 私有路径和私有 skill 名称，包括隐藏本地工具目录中的内容。
 - 12 个 `pm-workbench-*` skill 是否完整。
 - 示例案例链路是否完整。
 - 示例原型是否通过 smoke test。

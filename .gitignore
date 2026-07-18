@@ -9,6 +9,7 @@ dist/
 build/
 coverage/
 .cache/
+.claude/
 .playwright/
 playwright-report/
 test-results/

@@ -30,3 +30,5 @@
 - Excluded local `runs/` records from GitHub tracking.
 - Made `scripts/check-public-ready.sh` fall back to `grep` when ripgrep is unavailable.
 - Clarified that browser interaction checks were local smoke checks and that the repository does not yet include Playwright tests.
+- Made public readiness checks scan hidden files for private path leaks while excluding `.git/`.
+- Added `.claude/` to `.gitignore` to avoid committing local Claude configuration.

@@ -98,7 +98,7 @@ PRD / Product Spec
 | `examples/` | 完整虚构案例 |
 | `docs/` | 产品定位、架构、路线图、FAQ |
 | `scripts/` | 发布前自检脚本 |
-| `.github/` | Issue templates、PR template |
+| `.github/` | GitHub Actions、issue templates、PR template |
 
 ## 开源协议
 

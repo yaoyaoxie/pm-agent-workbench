@@ -10,6 +10,7 @@ Run this checklist before publishing to GitHub.
 - [ ] `README.md` has a clear Quick Start.
 - [ ] `CONTRIBUTING.md` exists.
 - [ ] `CHANGELOG.md` exists.
+- [ ] GitHub Actions public-ready workflow exists.
 - [ ] Issue templates and PR template exist.
 
 ## Public Boundary

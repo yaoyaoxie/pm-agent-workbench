@@ -11,6 +11,7 @@
 - Added B2B SaaS customer health warning example.
 - Added MIT license, contribution guide, release checklist, roadmap, FAQ, architecture notes, and public readiness script.
 - Added GitHub-facing repository naming, description guidance, issue templates, and PR template.
+- Added GitHub Actions public-readiness workflow.
 
 ### Changed
 

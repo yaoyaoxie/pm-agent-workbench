@@ -11,6 +11,26 @@ fail() {
 
 echo "Checking public release readiness..."
 
+search_has_match() {
+  pattern="$1"
+  shift
+  if command -v rg >/dev/null 2>&1; then
+    rg -n "$pattern" "$@"
+  else
+    grep -RInE "$pattern" "$@"
+  fi
+}
+
+file_has_line() {
+  pattern="$1"
+  file="$2"
+  if command -v rg >/dev/null 2>&1; then
+    rg -q "$pattern" "$file"
+  else
+    grep -qE "$pattern" "$file"
+  fi
+}
+
 test -f README.md || fail "README.md is missing"
 test -f LICENSE || fail "LICENSE is missing"
 test -f CONTRIBUTING.md || fail "CONTRIBUTING.md is missing"
@@ -22,7 +42,14 @@ if find . -name '.DS_Store' -print -quit | grep -q .; then
   fail ".DS_Store exists"
 fi
 
-if rg -n --glob '!scripts/check-public-ready.sh' '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' .; then
+if command -v rg >/dev/null 2>&1; then
+  private_matches="$(rg -n --glob '!scripts/check-public-ready.sh' '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' . || true)"
+else
+  private_matches="$(grep -RInE '/Users/xieyaoyao|/var/folders|\.codex|\.agents|产品技能包|xy-产品系列|backend-admin-prototype|product-design-pipeline|story-new|story-prd|ui-web' . --exclude='check-public-ready.sh' --exclude-dir='.git' || true)"
+fi
+
+if [ -n "$private_matches" ]; then
+  echo "$private_matches"
   fail "private path or private skill name found"
 fi
 
@@ -36,7 +63,7 @@ for dir in skills/*; do
   file="$dir/SKILL.md"
   test -f "$file" || fail "missing SKILL.md in $dir"
   for section in name description when_to_use inputs outputs workflow human_confirmation_points quality_bar failure_modes example_prompt; do
-    rg -q "^# $section$" "$file" || fail "missing # $section in $file"
+    file_has_line "^# $section$" "$file" || fail "missing # $section in $file"
   done
 done
 

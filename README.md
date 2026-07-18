@@ -58,6 +58,29 @@ product-management, agent-workbench, prd, product-spec, prototype, b2b-saas, ai-
 
 ## Quick Start
 
+### 方式一：下载 ZIP 后直接用
+
+1. 在 GitHub 页面点击 `Code -> Download ZIP`。
+2. 解压后打开文件夹。
+3. 双击打开：
+
+```text
+examples/B端SaaS-客户健康预警需求/06_原型输出/原型/index.html
+```
+
+4. 阅读：
+
+```text
+examples/README.md
+skills/README.md
+templates/README.md
+workspace/README.md
+```
+
+5. 复制 `workspace/02_单需求工作台/单需求运行台.md`，开始跑自己的第一个需求。
+
+### 方式二：Git Clone
+
 ```bash
 git clone https://github.com/<your-name>/pm-agent-workbench.git
 cd pm-agent-workbench
@@ -97,6 +120,7 @@ PRD / Product Spec
 | `templates/` | 需求、PRD、原型、评审、验收、复盘模板 |
 | `examples/` | 完整虚构案例 |
 | `docs/` | 产品定位、架构、路线图、FAQ |
+| `sources/` | 来源吸收和公开边界 |
 | `scripts/` | 发布前自检脚本 |
 | `.github/` | GitHub Actions、issue templates、PR template |
 

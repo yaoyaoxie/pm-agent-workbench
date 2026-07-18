@@ -12,6 +12,8 @@
 - Added MIT license, contribution guide, release checklist, roadmap, FAQ, architecture notes, and public readiness script.
 - Added GitHub-facing repository naming, description guidance, issue templates, and PR template.
 - Added GitHub Actions public-readiness workflow.
+- Added directory-level README files for templates, agents, docs, scripts, and sources.
+- Added ZIP download usage path for users who do not use git.
 
 ### Changed
 
@@ -22,3 +24,5 @@
 
 - Fixed a prototype interaction issue where hidden modals intercepted clicks by adding `[hidden] { display: none !important; }`.
 - Excluded local `runs/` records from GitHub tracking.
+- Made `scripts/check-public-ready.sh` fall back to `grep` when ripgrep is unavailable.
+- Clarified that browser interaction checks were local smoke checks and that the repository does not yet include Playwright tests.

@@ -32,12 +32,12 @@ Run this checklist before publishing to GitHub.
 
 - [ ] Every example has files from `00_原始需求.md` to `09_复盘.md`.
 - [ ] Prototype folder includes `index.html`.
-- [ ] Prototype local links are valid.
+- [ ] `python3 scripts/prototype-smoke-test.py` passes.
 - [ ] Example states that data is fictional.
 
 ## Verification
 
 - [ ] `bash scripts/check-public-ready.sh` passes.
-- [ ] At least one prototype has been manually or automatically clicked through.
+- [ ] At least one prototype has been manually clicked through before a tagged release.
 - [ ] README links are correct.
 - [ ] GitHub repository description and topics are set.

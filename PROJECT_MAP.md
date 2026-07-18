@@ -5,7 +5,12 @@
 | Path | Role |
 |---|---|
 | `README.md` | 项目入口和使用说明 |
+| `PROJECT_MAP.md` | 仓库结构地图 |
 | `OPEN_SOURCE_NOTES.md` | 当前公开边界和协议说明 |
+| `LICENSE` | MIT License |
+| `CONTRIBUTING.md` | 贡献说明 |
+| `CHANGELOG.md` | 版本变更记录 |
+| `RELEASE_CHECKLIST.md` | 发布前检查清单 |
 | `docs/` | 产品定位、工作流、质量标准 |
 | `workspace/` | 用户实际运行需求的工作空间 |
 | `agents/` | Agent 角色说明 |
@@ -14,6 +19,7 @@
 | `examples/` | 虚构 B 端 SaaS 示例 |
 | `sources/` | 来源吸收说明，不包含原始私有材料 |
 | `scripts/` | 发布前检查脚本 |
+| `.github/` | GitHub Actions、Issue template、PR template |
 
 ## Workflow
 
@@ -34,6 +40,8 @@
 pm-workbench-*
 ```
 
-## Local Only
+## Public Package Boundary
 
-`runs/` 是本地构建和验证记录，不建议作为首版 GitHub 公开内容提交。
+GitHub ZIP 包不包含本地构建记录、私有路径、私有 skill 名称、`.DS_Store` 或原型 smoke check 截图。
+
+本地维护者可以保留自己的 `runs/` 记录，但它不属于公开工作台的使用入口。

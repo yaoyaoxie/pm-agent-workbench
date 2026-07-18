@@ -17,7 +17,22 @@ bash scripts/check-public-ready.sh
 - 私有路径和私有 skill 名称。
 - 12 个 `pm-workbench-*` skill 是否完整。
 - 示例案例链路是否完整。
-- 原型 HTML 本地链接是否断链。
+- 示例原型是否通过 smoke test。
+
+## prototype-smoke-test.py
+
+运行：
+
+```bash
+python3 scripts/prototype-smoke-test.py
+```
+
+它不启动浏览器、不依赖 Playwright，会检查：
+
+- 每个示例原型是否包含 `index.html`、`pages/` 和 `assets/`。
+- 是否至少有 4 个 HTML 页面。
+- 本地 HTML / CSS / JS 引用是否存在。
+- 是否具备导航链接、列表、筛选、表单、详情/配置、弹窗、空状态、异常状态和成功反馈信号。
 
 ## 依赖
 
@@ -26,4 +41,3 @@ bash scripts/check-public-ready.sh
 - 可选：ripgrep
 
 如果没有安装 ripgrep，脚本会自动退回到 `grep`。
-

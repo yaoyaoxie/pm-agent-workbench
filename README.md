@@ -87,6 +87,8 @@ cd pm-agent-workbench
 bash scripts/check-public-ready.sh
 ```
 
+发布自检脚本会检查公开文件、skill 结构、私有路径泄漏和示例原型 smoke test。运行脚本需要 Bash 和 Python 3；Windows 用户可以在 Git Bash 或 WSL 中运行。仅阅读文档和打开原型不需要运行脚本。
+
 然后按这个顺序开始：
 
 1. 先读 `examples/README.md`。
@@ -115,7 +117,15 @@ PRD / Product Spec
 
 | 路径 | 作用 |
 |---|---|
+| `README.md` | 项目入口、Quick Start 和定位 |
+| `PROJECT_MAP.md` | 仓库结构地图 |
+| `OPEN_SOURCE_NOTES.md` | 公开边界说明 |
+| `LICENSE` | MIT License |
+| `CONTRIBUTING.md` | 贡献说明 |
+| `CHANGELOG.md` | 版本变更记录 |
+| `RELEASE_CHECKLIST.md` | 发布前检查清单 |
 | `workspace/` | 运行自己需求的工作空间 |
+| `agents/` | 10 个产品交付 Agent 角色定义 |
 | `skills/` | 12 个公开 `pm-workbench-*` skill |
 | `templates/` | 需求、PRD、原型、评审、验收、复盘模板 |
 | `examples/` | 完整虚构案例 |
@@ -123,6 +133,15 @@ PRD / Product Spec
 | `sources/` | 来源吸收和公开边界 |
 | `scripts/` | 发布前自检脚本 |
 | `.github/` | GitHub Actions、issue templates、PR template |
+
+## 自检脚本
+
+```bash
+bash scripts/check-public-ready.sh
+python3 scripts/prototype-smoke-test.py
+```
+
+`prototype-smoke-test.py` 不启动浏览器，不依赖 Playwright。它检查两个示例原型的入口页面、页面数量、本地 HTML / CSS / JS 引用、导航链接，以及列表、筛选、表单、详情/配置、弹窗、空状态、异常状态和成功反馈等关键原型信号。
 
 ## 开源协议
 

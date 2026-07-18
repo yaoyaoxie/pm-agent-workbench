@@ -14,11 +14,15 @@
 - Added GitHub Actions public-readiness workflow.
 - Added directory-level README files for templates, agents, docs, scripts, and sources.
 - Added ZIP download usage path for users who do not use git.
+- Added `scripts/prototype-smoke-test.py` and wired it into public readiness checks.
 
 ### Changed
 
 - Upgraded PRD writing into a Product Spec flow.
 - Added P0 / P1 / P2 priority, Leading Indicator / Lagging Outcome, Open Questions with owner and blocking state, Given / When / Then acceptance criteria, and scope control with V1 / V2 / Parking Lot.
+- Clarified README and PROJECT_MAP public package structure.
+- Made `sources/外部权威来源吸收说明.md` the canonical external-source absorption note.
+- Documented skill subdirectories as first-release extension surfaces.
 
 ### Fixed
 

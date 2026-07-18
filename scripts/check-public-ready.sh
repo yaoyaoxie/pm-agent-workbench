@@ -82,33 +82,7 @@ for example in examples/*; do
   test -f "$example/09_复盘.md" || fail "missing 09_复盘.md in $example"
 done
 
-python3 - <<'PY'
-from html.parser import HTMLParser
-from pathlib import Path
-
-class Parser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.refs = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        for key in ("href", "src"):
-            value = attrs.get(key)
-            if value and not value.startswith(("#", "http://", "https://", "mailto:")):
-                self.refs.append(value)
-
-broken = []
-for html in Path("examples").rglob("*.html"):
-    parser = Parser()
-    parser.feed(html.read_text(encoding="utf-8"))
-    for ref in parser.refs:
-        target = (html.parent / ref).resolve()
-        if not target.exists():
-            broken.append(f"{html}: {ref}")
-
-if broken:
-    raise SystemExit("Broken local HTML refs:\n" + "\n".join(broken))
-PY
+command -v python3 >/dev/null 2>&1 || fail "python3 is required for prototype smoke checks"
+python3 scripts/prototype-smoke-test.py
 
 echo "PASS: public release readiness checks passed"

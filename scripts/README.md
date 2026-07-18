@@ -34,6 +34,16 @@ python3 scripts/prototype-smoke-test.py
 - 本地 HTML / CSS / JS 引用是否存在。
 - 是否具备导航链接、列表、筛选、表单、详情/配置、弹窗、空状态、异常状态和成功反馈信号。
 
+## create-workspace.sh
+
+运行：
+
+```bash
+bash scripts/create-workspace.sh 客户健康预警V2
+```
+
+它会在 `workspace/02_单需求工作台/` 下创建一个新的单需求工作区，并复制 `单需求运行台.md` 作为起点。
+
 ## 依赖
 
 - Bash

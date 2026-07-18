@@ -37,6 +37,10 @@ test -f CONTRIBUTING.md || fail "CONTRIBUTING.md is missing"
 test -f CHANGELOG.md || fail "CHANGELOG.md is missing"
 test -f RELEASE_CHECKLIST.md || fail "RELEASE_CHECKLIST.md is missing"
 test -f .gitignore || fail ".gitignore is missing"
+test -f docs/QUICK_DEMO.md || fail "docs/QUICK_DEMO.md is missing"
+test -f docs/BEFORE_AFTER.md || fail "docs/BEFORE_AFTER.md is missing"
+test -f examples/SCENARIO_CATALOG.md || fail "examples/SCENARIO_CATALOG.md is missing"
+test -f scripts/create-workspace.sh || fail "scripts/create-workspace.sh is missing"
 
 if find . -name '.DS_Store' -print -quit | grep -q .; then
   fail ".DS_Store exists"
@@ -65,6 +69,17 @@ for dir in skills/*; do
   for section in name description when_to_use inputs outputs workflow human_confirmation_points quality_bar failure_modes example_prompt; do
     file_has_line "^# $section$" "$file" || fail "missing # $section in $file"
   done
+done
+
+for skill_example in \
+  skills/pm-workbench-requirement-intake/examples/minimal-example.md \
+  skills/pm-workbench-requirement-clarification/examples/minimal-example.md \
+  skills/pm-workbench-problem-definition/examples/minimal-example.md \
+  skills/pm-workbench-prototype-output/examples/minimal-example.md \
+  skills/pm-workbench-prd-writing/examples/minimal-example.md \
+  skills/pm-workbench-acceptance-criteria/examples/minimal-example.md \
+  skills/pm-workbench-retrospective/examples/minimal-example.md; do
+  test -f "$skill_example" || fail "missing core skill example: $skill_example"
 done
 
 for example in examples/*; do

@@ -21,6 +21,16 @@
 | `scripts/` | 发布前检查脚本 |
 | `.github/` | GitHub Actions、Issue template、PR template |
 
+## High-Value Entry Points
+
+| Path | Role |
+|---|---|
+| `docs/QUICK_DEMO.md` | 3 分钟 demo |
+| `docs/BEFORE_AFTER.md` | 使用前后价值对比 |
+| `examples/SCENARIO_CATALOG.md` | 可扩展 PM 场景目录 |
+| `scripts/create-workspace.sh` | 创建单需求工作区 |
+| `scripts/prototype-smoke-test.py` | 静态原型 smoke test |
+
 ## Workflow
 
 ```text

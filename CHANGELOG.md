@@ -15,6 +15,10 @@
 - Added directory-level README files for templates, agents, docs, scripts, and sources.
 - Added ZIP download usage path for users who do not use git.
 - Added `scripts/prototype-smoke-test.py` and wired it into public readiness checks.
+- Added `docs/QUICK_DEMO.md` and `docs/BEFORE_AFTER.md`.
+- Added `examples/SCENARIO_CATALOG.md`.
+- Added `scripts/create-workspace.sh`.
+- Added minimal examples for seven core skills.
 
 ### Changed
 
@@ -23,6 +27,10 @@
 - Clarified README and PROJECT_MAP public package structure.
 - Made `sources/外部权威来源吸收说明.md` the canonical external-source absorption note.
 - Documented skill subdirectories as first-release extension surfaces.
+- Improved README first-run guidance with workflow diagram, demo links, and value explanation.
+- Added known data / missing data fields to requirement intake.
+- Added automatic vs manual interaction boundary notes to prototype output.
+- Made prototype-PRD alignment an explicit pre-review gate.
 
 ### Fixed
 

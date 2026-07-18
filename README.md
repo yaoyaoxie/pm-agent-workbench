@@ -8,6 +8,26 @@
 原始需求 -> 需求澄清 -> 问题定义 -> 方案范围 -> 原型 -> PRD / Product Spec -> 评审 -> 验收 -> 复盘
 ```
 
+```mermaid
+flowchart LR
+  A[模糊需求] --> B[需求卡]
+  B --> C[澄清问题]
+  C --> D[问题定义]
+  D --> E[方案范围]
+  E --> F[原型]
+  F --> G[PRD / Product Spec]
+  G --> H[评审与验收]
+  H --> I[复盘与 Skill 升级]
+```
+
+最快体验：
+
+```text
+1. 打开 docs/QUICK_DEMO.md
+2. 打开 examples/B端SaaS-客户健康预警需求/06_原型输出/原型/index.html
+3. 对照 docs/BEFORE_AFTER.md 看工作台减少哪些返工
+```
+
 ## Repository
 
 Recommended repository name:
@@ -79,6 +99,12 @@ workspace/README.md
 
 5. 复制 `workspace/02_单需求工作台/单需求运行台.md`，开始跑自己的第一个需求。
 
+也可以用脚本创建一个新需求工作区：
+
+```bash
+bash scripts/create-workspace.sh 客户健康预警V2
+```
+
 ### 方式二：Git Clone
 
 ```bash
@@ -91,7 +117,7 @@ bash scripts/check-public-ready.sh
 
 然后按这个顺序开始：
 
-1. 先读 `examples/README.md`。
+1. 先读 `docs/QUICK_DEMO.md`。
 2. 打开 `examples/B端SaaS-客户健康预警需求/06_原型输出/原型/index.html` 体验原型。
 3. 复制 `workspace/02_单需求工作台/单需求运行台.md`，为自己的需求建立工作台。
 4. 参考 `skills/README.md` 按顺序调用 `pm-workbench-*` skills。
@@ -112,6 +138,8 @@ PRD / Product Spec
 ```
 
 完整示例见 `examples/B端SaaS-权限审批需求/` 和 `examples/B端SaaS-客户健康预警需求/`。
+
+更多可扩展场景见 `examples/SCENARIO_CATALOG.md`。
 
 ## 项目结构
 
@@ -134,11 +162,22 @@ PRD / Product Spec
 | `scripts/` | 发布前自检脚本 |
 | `.github/` | GitHub Actions、issue templates、PR template |
 
+## 关键文档
+
+| 文档 | 作用 |
+|---|---|
+| `docs/QUICK_DEMO.md` | 3 分钟理解完整链路 |
+| `docs/BEFORE_AFTER.md` | 对比不用/使用工作台的效率差异 |
+| `examples/SCENARIO_CATALOG.md` | 更多 PM 场景选题 |
+| `skills/README.md` | Skill 调用顺序、子目录说明和最小样例 |
+| `scripts/README.md` | 自检和工作区创建脚本 |
+
 ## 自检脚本
 
 ```bash
 bash scripts/check-public-ready.sh
 python3 scripts/prototype-smoke-test.py
+bash scripts/create-workspace.sh 我的第一个需求
 ```
 
 `prototype-smoke-test.py` 不启动浏览器，不依赖 Playwright。它检查两个示例原型的入口页面、页面数量、本地 HTML / CSS / JS 引用、导航链接，以及列表、筛选、表单、详情/配置、弹窗、空状态、异常状态和成功反馈等关键原型信号。

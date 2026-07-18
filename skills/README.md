@@ -34,3 +34,19 @@ checks/
 ```
 
 首版模板集中放在根目录 `templates/`，完整案例集中放在 `examples/`。skill 内部子目录先作为扩展面保留，后续当某个 skill 需要独立模板、独立样例或独立检查项时，再把对应内容沉淀进去。
+
+## 已有最小样例
+
+以下核心 skill 已提供 `examples/minimal-example.md`：
+
+```text
+pm-workbench-requirement-intake
+pm-workbench-requirement-clarification
+pm-workbench-problem-definition
+pm-workbench-prototype-output
+pm-workbench-prd-writing
+pm-workbench-acceptance-criteria
+pm-workbench-retrospective
+```
+
+这些样例展示输入和输出大概长什么样，适合第一次运行工作台时复制参考。
